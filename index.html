@@ -143,18 +143,22 @@ button{font:inherit;color:inherit}
 </div>
 <script>
 const NS='http://www.w3.org/2000/svg';
-const BUILD='2.3';
+const BUILD='2.5';
 const L=20,LAPS=2,GOAL=L*LAPS,EXTRA=true,K=0.24,START_N=3,MAXN=5,PAIRS=12,CARDS=PAIRS*2,COLS=4,ROWS=6;
 const TURN=['Modri je na vrsti. Teorija se srečuje s prakso.','Rumeni je na vrsti. Pričakovanja so zmerna.'],WIN=['Modri zmaga. Skromnost bo odslej njegov največji izziv.','Rumeni zmaga. Modri že pripravlja alternativno interpretacijo dogodkov.'];
-const VERS=[{id:1,label:'Verzija 1',desc:'Par premakne avto za toliko mest, kot je številka.'},{id:2,label:'Verzija 2',desc:'Avto stalno vozi. Višji ali enak par te pohitri, nižji par dobi nasprotnik. Ničla ga ustavi.'}];
+const VERS=[{id:1,label:'Verzija 1',desc:'Izmenično na vrsti. Par premakne avto za toliko mest, kot je številka (od 1 do 12).'},{id:2,label:'Verzija 2',desc:'V živo, oba hkrati. Avto stalno vozi. Višji ali enak par te pohitri, nižji par dobi nasprotnik. Ničla ga ustavi.'}];
 const NAMES=['Modri','Rumeni'],PCOL=['#346a89','#e5a451'],LANE=['#c63025','#346a89'];
 const GAME='games/main',PLAYERS='games/main/players';
 const $=id=>document.getElementById(id);
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-function newState(){
-  const deck=[];for(let k=0;k<PAIRS;k++){const n=k%(MAXN+1);deck.push(n,n)}
+function makeDeck(v){
+  const deck=[];for(let k=0;k<PAIRS;k++){const n=v===1?k+1:k%(MAXN+1);deck.push(n,n)}
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+  return deck;
+}
+function newState(){
+  const deck=makeDeck(0);
   return{gid:Math.random().toString(36).slice(2,9),seq:0,deck,own:Array(CARDS).fill(-1),up:[],ver:0,turn:0,pos:[0,0],t:[0,0],sp:[START_N,START_N],go:0,end:0,phase:'play',win:-1,last:{k:'',p:0,n:0,o:0,a:-1,b:-1,seq:0}};
 }
 function validState(d){
@@ -247,8 +251,10 @@ function popup(p,n,o,txt){
 }
 
 /* ---------- kartice ---------- */
+let deckKey='';
 function buildGrid(){
-  if(gridGid===S.gid)return;gridGid=S.gid;
+  const dk=S.deck.join();
+  if(gridGid===S.gid&&deckKey===dk)return;gridGid=S.gid;deckKey=dk;
   const g=$('grid');g.textContent='';cards=[];
   for(let i=0;i<CARDS;i++){
     const el=document.createElement('div');el.className='card';el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Karta '+(i+1));
@@ -351,10 +357,10 @@ function resolveSim(){
 function bothSeated(){return mode!=='online'||!!(seats[0]&&seats[1])}
 function myTurn(){return mode==='local'||(mode==='online'&&connected&&bothSeated()&&me===S.turn)}
 function canAct(){return S.phase==='play'&&S.ver>0&&S.go>0&&sn()>=S.go&&S.up.length<2&&myTurn()}
-function begin(){S.go=sn()+1500;S.t=[S.go,S.go]}
+function begin(){S.go=sn()+(S.ver===2?1500:0);S.t=[S.go,S.go]}
 function pick(v){
   if(S.ver!==0||!(mode==='local'||(mode==='online'&&connected)))return;
-  S.ver=v;S.seq++;if(mode==='online')commit();render();
+  S.ver=v;S.deck=makeDeck(v);S.seq++;if(mode==='online')commit();render();
 }
 function ensureGo(){
   if(S.phase!=='play'||S.go>0||S.ver===0)return;
@@ -396,7 +402,7 @@ function resolve(){
     }
     else S.pos[t]=r3(S.pos[t]+n);
     S.own[a]=S.own[b]=t;S.last={k:'match',p:t,n,o,a,b,seq:S.seq+1};
-    if(S.ver===1&&S.pos[t]>=GOAL){S.phase='over';S.end=te;S.win=t}
+    if(S.ver!==2&&S.pos[t]>=GOAL){S.phase='over';S.end=te;S.win=t}
     else if(S.own.every(v=>v>=0)){
       const x=posAt(0,te),y=posAt(1,te);
       S.phase='over';S.end=te;S.win=x>y+0.0005?0:y>x+0.0005?1:2;
@@ -498,7 +504,7 @@ function render(){
     seenSeq=S.last.seq;
     if(!simOn()&&S.last.k==='match'){popup(S.last.p,S.last.n,S.last.o);hit(S.last.a);hit(S.last.b)}
   }
-  $('ver').textContent='Izdaja v'+BUILD+(S.ver>0?' · igra: verzija '+S.ver:'');
+  $('ver').textContent='Izdaja v'+BUILD+(S.ver>0?' · igra: '+VERS.find(x=>x.id===S.ver).label.toLowerCase():'');
   $('msg').textContent=msgText();
   $('chip').title=mode==='online'?(connected?'Na daljavo · '+(me===0||me===1?'ti si '+NAMES[me].toLowerCase():bothSeated()?'gledaš':'čakam na drugega'):'Na daljavo · povezujem'):'Na eni napravi';
   if(S.phase==='over'&&!overShown&&(mode==='local'||connected)){
