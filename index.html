@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dirka parov</title>
-<meta name="claude:search" content="Spominska igra za dva igralca s tablo 4 krat 6 kartic in ovalno dirkalno stezo okoli nje. Obračaš kartice s številkami od 1 do 12 in iščeš pare. Za najden par se tvoj avto premakne naprej za toliko mest, kot jih kaže številka. Zmaga, kdor prvi prevozi dva kroga. Igra se na daljavo z drugo osebo ali skupaj na eni napravi. Podobna je igri memory in družabnim dirkam.">
+<meta name="claude:search" content="Spominska igra za dva igralca s tablo 4 krat 6 kartic in ovalno dirkalno stezo okoli nje. Obračaš kartice s številkami (1 do 11 in 13) in iščeš pare. Za najden par se tvoj avto premakne naprej za toliko mest, kot jih kaže številka. Zmaga, kdor prvi prevozi dva kroga. Igra se na daljavo z drugo osebo ali skupaj na eni napravi. Podobna je igri memory in družabnim dirkam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
@@ -16,6 +16,12 @@
 html,body{margin:0;min-height:100%}
 body{background:var(--beige);transition:background .4s;color:var(--ink);font-family:var(--body);font-size:16px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
 body.t0{background:#8fb3c7}body.t1{background:#f1cc8e}
+body.me0{background:#8fb3c7}body.me0.t1{background:#c3d6e0}
+body.me1{background:#f1cc8e}body.me1.t0{background:#f7e4c0}
+body.me0 .card .back{background:#4f86a6;box-shadow:inset 0 0 0 calc(var(--c)*.05) #2a566f}
+body.me0 .pl.p1:not(.on){opacity:.8}body.me1 .pl.p0:not(.on){opacity:.8}
+body.me0 .pl.p0{outline:3px solid var(--blue);outline-offset:1px}
+body.me1 .pl.p1{outline:3px solid #b97f2e;outline-offset:1px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -68,17 +74,35 @@ button{font:inherit;color:inherit}
 .card .back{background:var(--orange);box-shadow:inset 0 0 0 calc(var(--c)*.05) #b97f2e}
 .card .back::after{content:"";width:30%;height:30%;transform:rotate(45deg);background:conic-gradient(var(--beige) 25%,var(--ink) 0 50%,var(--beige) 0 75%,var(--ink) 0);opacity:.9}
 .card .front{transform:rotateY(180deg);background:var(--paper);font-family:var(--display);font-size:calc(var(--c)*.42);color:var(--ink);box-shadow:inset 0 0 0 calc(var(--c)*.05) var(--ink);font-variant-numeric:tabular-nums}
+.card .front{padding-bottom:calc(var(--c)*.1);background:linear-gradient(135deg,#c63025 0 20%,transparent 20.5%) 0 0/100% 100% no-repeat,linear-gradient(-135deg,#346a89 0 20%,transparent 20.5%) 0 0/100% 100% no-repeat,linear-gradient(#e5a451,#e5a451) 0 calc(100% - var(--c)*.12)/100% calc(var(--c)*.05) no-repeat,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,var(--paper)}
+.card .front{font-weight:900;-webkit-text-stroke:calc(var(--c)*.025) currentColor;paint-order:stroke fill;text-shadow:0 0 calc(var(--c)*.1) var(--fb,#f8ecd6),0 0 calc(var(--c)*.1) var(--fb,#f8ecd6)}
+.card .front.n1{--fb:#f8ecd6;color:#0c0d0d;background:linear-gradient(135deg,#c63025 0 22%,transparent 22.5%) 0 0/100% 100% no-repeat,linear-gradient(-135deg,#346a89 0 22%,transparent 22.5%) 0 0/100% 100% no-repeat,linear-gradient(#e5a451,#e5a451) 0 calc(100% - var(--c)*.12)/100% calc(var(--c)*.05) no-repeat,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,#f8ecd6}
+.card .front.n2{--fb:#edd5b3;color:#c63025;background:repeating-linear-gradient(45deg,#e5a451 0 calc(var(--c)*.05),transparent calc(var(--c)*.05) calc(var(--c)*.15)) 0 0/100% 100%,#edd5b3}
+.card .front.n3{--fb:#f8ecd6;color:#346a89;background:linear-gradient(#e5a451,#e5a451) 0 0/100% calc(var(--c)*.17) no-repeat,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,#f8ecd6}
+.card .front.n4{--fb:#edd5b3;color:#0c0d0d;background:radial-gradient(#c63025 18%,transparent 20%) 0 0/calc(var(--c)*.2) calc(var(--c)*.2),#edd5b3}
+.card .front.n5{--fb:#f8ecd6;color:#c63025;background:repeating-conic-gradient(from 0deg at 50% 50%,#edd5b3 0 9deg,transparent 9deg 18deg) 0 0/100% 100%,#f8ecd6}
+.card .front.n6{--fb:#edd5b3;color:#346a89;background:repeating-linear-gradient(90deg,#e5a451 0 calc(var(--c)*.07),transparent calc(var(--c)*.07) calc(var(--c)*.17)) 0 0/100% 100%,linear-gradient(#c63025,#c63025) 0 0/100% calc(var(--c)*.17) no-repeat,#edd5b3}
+.card .front.n7{--fb:#f8ecd6;color:#0c0d0d;background:repeating-linear-gradient(45deg,#e5a451 0 calc(var(--c)*.05),transparent calc(var(--c)*.05) calc(var(--c)*.15)) 0 0/100% 100%,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,#f8ecd6}
+.card .front.n8{--fb:#edd5b3;color:#c63025;background:radial-gradient(#346a89 18%,transparent 20%) 0 0/calc(var(--c)*.2) calc(var(--c)*.2),#edd5b3}
+.card .front.n9{--fb:#f8ecd6;color:#346a89;background:linear-gradient(135deg,#e5a451 0 22%,transparent 22.5%) 0 0/100% 100% no-repeat,linear-gradient(-135deg,#c63025 0 22%,transparent 22.5%) 0 0/100% 100% no-repeat,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,#f8ecd6}
+.card .front.n10{--fb:#edd5b3;color:#c63025;background:repeating-conic-gradient(from 0deg at 50% 50%,#e5a451 0 9deg,transparent 9deg 18deg) 0 0/100% 100%,#edd5b3}
+.card .front.n11{--fb:#f8ecd6;color:#c63025;background:linear-gradient(#346a89,#346a89) 0 0/100% calc(var(--c)*.17) no-repeat,linear-gradient(#e5a451,#e5a451) 0 calc(100% - var(--c)*.12)/100% calc(var(--c)*.05) no-repeat,repeating-conic-gradient(#0c0d0d 0 25%,#edd5b3 0 50%) 0 100%/calc(var(--c)*.12) calc(var(--c)*.12) repeat-x,#f8ecd6}
+.card .front.n12{--fb:#edd5b3;color:#346a89;background:repeating-linear-gradient(45deg,#e5a451 0 calc(var(--c)*.05),transparent calc(var(--c)*.05) calc(var(--c)*.15)) 0 0/100% 100%,#edd5b3}
+.card .front.n13{--fb:#f8ecd6;color:#c63025;background:radial-gradient(#e5a451 18%,transparent 20%) 0 0/calc(var(--c)*.2) calc(var(--c)*.2),linear-gradient(#0c0d0d,#0c0d0d) 0 0/100% calc(var(--c)*.17) no-repeat,#f8ecd6}
+.card .front.big{font-size:calc(var(--c)*.36)}
 .card.up.bad .front{color:var(--red);box-shadow:inset 0 0 0 calc(var(--c)*.07) var(--red)}
-.card.up.good.t0 .front,.card.m0 .front{background:var(--blue);color:var(--beige);box-shadow:inset 0 0 0 calc(var(--c)*.05) var(--ink)}
-.card.up.good.t1 .front,.card.m1 .front{background:var(--ink);color:var(--orange);box-shadow:inset 0 0 0 calc(var(--c)*.05) var(--ink)}
+.card.up.good.t0 .front[class],.card.m0 .front[class],.card.up.good.t0 .front,.card.m0 .front{--fb:#346a89;background:var(--blue);color:var(--beige);box-shadow:inset 0 0 0 calc(var(--c)*.05) var(--ink)}
+.card.up.good.t1 .front[class],.card.m1 .front[class],.card.up.good.t1 .front,.card.m1 .front{--fb:#0c0d0d;background:var(--ink);color:var(--orange);box-shadow:inset 0 0 0 calc(var(--c)*.05) var(--ink)}
 .card.up.h0 .front{box-shadow:inset 0 0 0 calc(var(--c)*.08) var(--blue)}
 .card.up.h1 .front{box-shadow:inset 0 0 0 calc(var(--c)*.08) #b97f2e}
 .card.up.bad.h0 .front,.card.up.bad.h1 .front{color:var(--red)}
+.card.gone{opacity:.12!important;transform:scale(.82);pointer-events:none;transition:opacity .4s,transform .4s}
 .card.bad{animation:nope .35s}
 .card.hit{animation:hit .5s}
 @keyframes nope{25%{translate:-3px 0}75%{translate:3px 0}}
 @keyframes hit{50%{scale:1.16}}
 #grid.lock .card:not(.up):not(.m0):not(.m1){opacity:.68;cursor:default}
+.puff{animation:float 1.4s ease-out forwards}.puft{font-family:var(--display);paint-order:stroke;stroke:var(--ink);stroke-width:2px;stroke-linejoin:round;text-anchor:middle}
 .pop{font-family:var(--display);paint-order:stroke;stroke:var(--ink);stroke-width:3px;stroke-linejoin:round;text-anchor:middle;animation:float 1.4s ease-out forwards}
 @keyframes float{from{transform:translateY(0);opacity:1}to{transform:translateY(-34px);opacity:0}}
 </style>
@@ -127,6 +151,16 @@ button{font:inherit;color:inherit}
     <button class="btn" id="btnBack" type="button" hidden style="margin-top:10px;text-align:center">Nazaj na prizorišče</button>
   </div>
 </div>
+<div class="ov" id="ovSeat" role="dialog" aria-modal="true" aria-labelledby="tSeat" hidden>
+  <div class="sheet">
+    <h2 id="tSeat">Izberi barvo</h2>
+    <p class="res" style="margin-bottom:12px">Kdor prvi pride, izbere. Drugi dobi preostalo.</p>
+    <div class="choices">
+      <button class="btn" id="seat0" type="button" style="background:var(--blue);color:var(--beige)">Modri</button>
+      <button class="btn" id="seat1" type="button" style="background:var(--orange)">Rumeni</button>
+    </div>
+  </div>
+</div>
 <div class="ov" id="ovVer" role="dialog" aria-modal="true" aria-labelledby="tVer" hidden>
   <div class="sheet">
     <h2 id="tVer">Izberita verzijo</h2>
@@ -143,28 +177,29 @@ button{font:inherit;color:inherit}
 </div>
 <script>
 const NS='http://www.w3.org/2000/svg';
-const BUILD='2.5';
-const L=20,LAPS=2,GOAL=L*LAPS,EXTRA=true,K=0.24,START_N=3,MAXN=5,PAIRS=12,CARDS=PAIRS*2,COLS=4,ROWS=6;
+const BUILD='3.6';
+let dbOk=0,dbErr='';
+const HELP_GAP=10,L=20,LAPS=2,GOAL=L*LAPS,EXTRA=true,K=0.24,START_N=3,MAXN=5,PAIRS=12,CARDS=PAIRS*2,COLS=4,ROWS=6;
 const TURN=['Modri je na vrsti. Teorija se srečuje s prakso.','Rumeni je na vrsti. Pričakovanja so zmerna.'],WIN=['Modri zmaga. Skromnost bo odslej njegov največji izziv.','Rumeni zmaga. Modri že pripravlja alternativno interpretacijo dogodkov.'];
-const VERS=[{id:1,label:'Verzija 1',desc:'Izmenično na vrsti. Par premakne avto za toliko mest, kot je številka (od 1 do 12).'},{id:2,label:'Verzija 2',desc:'V živo, oba hkrati. Avto stalno vozi. Višji ali enak par te pohitri, nižji par dobi nasprotnik. Ničla ga ustavi.'}];
+const VERS=[{id:1,label:'Verzija 1',desc:'Izmenično na vrsti. Par premakne avto za toliko mest, kot je številka (od 1 do 11 in 13).'}]; /* verzija 2 (v živo) je začasno odstranjena, koda ostaja */
 const NAMES=['Modri','Rumeni'],PCOL=['#346a89','#e5a451'],LANE=['#c63025','#346a89'];
 const GAME='games/main',PLAYERS='games/main/players';
 const $=id=>document.getElementById(id);
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 function makeDeck(v){
-  const deck=[];for(let k=0;k<PAIRS;k++){const n=v===1?k+1:k%(MAXN+1);deck.push(n,n)}
+  const deck=[];for(let k=0;k<PAIRS;k++){const n=v===1?(k===PAIRS-1?13:k+1):k%(MAXN+1);deck.push(n,n)}
   for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
   return deck;
 }
 function newState(){
-  const deck=makeDeck(0);
-  return{gid:Math.random().toString(36).slice(2,9),seq:0,deck,own:Array(CARDS).fill(-1),up:[],ver:0,turn:0,pos:[0,0],t:[0,0],sp:[START_N,START_N],go:0,end:0,phase:'play',win:-1,last:{k:'',p:0,n:0,o:0,a:-1,b:-1,seq:0}};
+  const deck=makeDeck(1);
+  return{gid:Math.random().toString(36).slice(2,9),seq:0,deck,own:Array(CARDS).fill(-1),up:[],ver:1,hide:[],turn:0,pos:[0,0],t:[0,0],sp:[START_N,START_N],go:0,end:0,phase:'play',win:-1,last:{k:'',p:0,n:0,o:0,a:-1,b:-1,seq:0}};
 }
 function validState(d){
   const nums=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>typeof v==='number'&&isFinite(v));
   const ints=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(v=>Number.isInteger(v));
-  return d&&typeof d.gid==='string'&&Number.isInteger(d.seq)&&ints(d.deck,CARDS)&&ints(d.own,CARDS)&&nums(d.pos,2)&&nums(d.t,2)&&ints(d.sp,2)&&Number.isFinite(d.go)&&Number.isInteger(d.ver)&&Number.isFinite(d.end)&&
+  return d&&typeof d.gid==='string'&&Number.isInteger(d.seq)&&ints(d.deck,CARDS)&&ints(d.own,CARDS)&&nums(d.pos,2)&&nums(d.t,2)&&ints(d.sp,2)&&Number.isFinite(d.go)&&d.ver===1&&Number.isFinite(d.end)&&
     Array.isArray(d.up)&&d.up.length<=2&&d.up.every(v=>Number.isInteger(v)&&v>=0&&v<CARDS)&&(d.turn===0||d.turn===1)&&
     (d.phase==='play'||d.phase==='over')&&Number.isInteger(d.win)&&d.last&&Number.isInteger(d.last.seq);
 }
@@ -208,9 +243,24 @@ function layout(){
   const ys=G.H*.64,rO=c*1.6;
   const insets=[G.edge+G.lw+G.lg+G.lw/2,G.edge+G.lw/2];
   const radii=[rO-(insets[0]-insets[1]),rO];
+  // osmica: proga se zgoraj in spodaj prekriža, zato je vsak avto pol kroga znotraj in pol zunaj
+  const dmax=(insets[0]-insets[1])/2,mid=lanePath((insets[0]+insets[1])/2,rO-dmax,ys,G.W,G.H);
+  const tmp=document.createElementNS(NS,'path');tmp.setAttribute('d',mid);svg.appendChild(tmp);
+  const ML=tmp.getTotalLength(),NS_=Math.max(240,Math.round(ML/3)),pts=[];
+  for(let i=0;i<=NS_;i++){const a=i/NS_*ML,p=tmp.getPointAtLength(a),q=tmp.getPointAtLength(Math.min(ML,a+.5)),p2=tmp.getPointAtLength(Math.max(0,a-.5));let dx=q.x-p2.x,dy=q.y-p2.y;const m=Math.hypot(dx,dy)||1;pts.push({x:p.x,y:p.y,nx:-dy/m,ny:dx/m})}
+  tmp.remove();
+  const ymin=Math.min(...pts.map(p=>p.y)),ymax=Math.max(...pts.map(p=>p.y));
+  const cx=G.W/2,pick=(yy)=>{let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(p.y-yy)*10+Math.abs(p.x-cx);if(d<bd){bd=d;bi=i}});return bi};
+  const ia=pick(ymin),ib=pick(ymax);
+  const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+  const off=i=>{ // -1..1, + v prvi polovici (od zgoraj do spodaj), - v drugi
+    if(i>ia&&i<ib){const x=(i-ia)/(ib-ia);return sm(Math.sin(Math.PI*x)*2.6)}
+    const len=NS_-ib+ia,x=(i>=ib?i-ib:i+NS_-ib)/len;return -sm(Math.sin(Math.PI*x)*2.6);
+  };
   let h='';
   [1,0].forEach(k=>{
-    const d=lanePath(insets[k],radii[k],ys,G.W,G.H);
+    const sg=k===0?1:-1;let d='';
+    pts.forEach((p,i)=>{const o=sg*off(i)*dmax*(i===NS_?off(0)/off(0):1);d+=(i?'L':'M')+(p.x+p.nx*o).toFixed(1)+' '+(p.y+p.ny*o).toFixed(1)});
     h+='<path id="lane'+k+'" d="'+d+'" fill="none" stroke="#0c0d0d" stroke-opacity=".3" stroke-width="'+(G.lw+3)+'" stroke-linejoin="round"/>'+
        '<path d="'+d+'" fill="none" stroke="'+LANE[k]+'" stroke-width="'+G.lw+'" stroke-linejoin="round"/>';
   });
@@ -244,10 +294,13 @@ function setCar(p,s){
   const q=pose(p,s);cp.el.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+') rotate('+q.r.toFixed(1)+') scale('+(G.c/36).toFixed(3)+')');
 }
 function popup(p,n,o,txt){
-  if(!lanes[p])return;const q=pose(p,cars[p].cur),t=document.createElementNS(NS,'text');
-  t.setAttribute('class','pop');t.setAttribute('x',q.x.toFixed(1));t.setAttribute('y',(q.y-G.lw*.8).toFixed(1));
-  t.setAttribute('font-size',(G.c*.52).toFixed(1));t.setAttribute('fill',PCOL[p]);t.textContent=txt||(S.ver===2?(n>=o?'▲ ':'▼ ')+n:'+'+n);
-  $('fx').appendChild(t);setTimeout(()=>t.remove(),1500);
+  if(!lanes[p])return;const q=pose(p,cars[p].cur),c=G.c,R=c*.2;
+  const g=document.createElementNS(NS,'g');
+  g.setAttribute('transform','translate('+q.x.toFixed(1)+' '+(q.y-G.lw*.5).toFixed(1)+')');
+  const bl=[[-1.1,.1,.8],[-.4,-.45,1.05],[.5,-.4,1],[1.1,.15,.8],[0,.3,1]].map(b=>'<circle cx="'+(b[0]*R).toFixed(1)+'" cy="'+(b[1]*R).toFixed(1)+'" r="'+(b[2]*R).toFixed(1)+'"/>').join('');
+  g.innerHTML='<g class="puff"><g fill="#edd5b3" stroke="#0c0d0d" stroke-width="1.6">'+bl+'</g><g fill="#edd5b3">'+bl+'</g>'+
+    '<text y="'+(R*.35).toFixed(1)+'" font-size="'+(c*.3).toFixed(1)+'" fill="'+PCOL[p]+'" class="puft">'+(txt||'Puf!')+'</text></g>';
+  $('fx').appendChild(g);setTimeout(()=>g.remove(),1500);
 }
 
 /* ---------- kartice ---------- */
@@ -259,7 +312,7 @@ function buildGrid(){
   for(let i=0;i<CARDS;i++){
     const el=document.createElement('div');el.className='card';el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label','Karta '+(i+1));
     el.innerHTML='<div class="in"><div class="back"></div><div class="front"></div></div>';
-    el.querySelector('.front').textContent=String(S.deck[i]);
+    {const fr=el.querySelector('.front');fr.textContent=String(S.deck[i]);fr.classList.toggle('big',S.deck[i]>=10);fr.classList.add('n'+S.deck[i])}
     el.addEventListener('click',()=>tap(i));
     el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(i)}});
     g.appendChild(el);cards.push(el);
@@ -379,8 +432,18 @@ function checkFinish(tm){
 }
 function tap(i){
   if(simOn())return tapSim(i);
-  if(!canAct()||S.own[i]!==-1||S.up.includes(i))return;
-  S.up.push(i);S.seq++;commit();render();scheduleResolve();
+  if(!canAct()||S.own[i]!==-1||S.up.includes(i)||(S.hide||[]).includes(i))return;
+  S.up.push(i);
+  if(S.up.length===1){
+    S.hide=[];
+    // pomoč zaostalemu: pri 10 ali več mestih zaostanka se polovica kart, ki gotovo niso par, skrije
+    if(S.pos[1-S.turn]-S.pos[S.turn]>=HELP_GAP){
+      const pool=[];for(let k=0;k<CARDS;k++)if(k!==i&&S.own[k]===-1&&S.deck[k]!==S.deck[i])pool.push(k);
+      for(let k=pool.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[pool[k],pool[j]]=[pool[j],pool[k]]}
+      S.hide=pool.slice(0,Math.floor(pool.length/2)).sort((a,b)=>a-b);
+    }
+  }
+  S.seq++;commit();render();scheduleResolve();
 }
 function scheduleResolve(){
   if(S.phase!=='play'||S.up.length!==2){clearTimeout(resTimer);resKey='';return}
@@ -408,7 +471,7 @@ function resolve(){
       S.phase='over';S.end=te;S.win=x>y+0.0005?0:y>x+0.0005?1:2;
     }else if(!EXTRA)S.turn=1-t;
   }else{S.last={k:'miss',p:t,n:0,o:0,a,b,seq:S.seq+1};S.turn=1-t}
-  S.up=[];S.seq++;commit();render();scheduleResolve();
+  S.up=[];S.hide=[];S.seq++;commit();render();scheduleResolve();
 }
 function newGame(){
   const old=S.gid;S=newState();onNewGame(old);
@@ -434,9 +497,21 @@ function updHud(tm){
     $('spd'+p).textContent=S.ver===2?'Hitrost '+S.sp[p]:'';
   }
 }
+let lastFoot='';
+function footer(){
+  let t='Izdaja v'+BUILD+(S.ver>0?' · igra: '+VERS.find(x=>x.id===S.ver).label.toLowerCase():'');
+  if(mode==='online'){
+    const ok=Date.now()-dbOk<4000;
+    t+=' · baza: '+(ok?'povezana':'napaka'+(dbErr?' ('+dbErr+')':''));
+    const n=aliveDocs().length;
+    t+=' · igralcev: '+n+' · mesto: '+(me===0?'Modri':me===1?'Rumeni':n>=2?'gledalec':'čakam');
+  }
+  if(t!==lastFoot){lastFoot=t;$('ver').textContent=t}
+}
 function frame(){
   raf=requestAnimationFrame(frame);
   if(!G||!mode)return;
+  footer();
   const tm=sn();
   const dt=Math.min(.1,Math.max(0,(performance.now()-lastT)/1000));lastT=performance.now();
   if(S.ver!==2)for(let p=0;p<2;p++){const tg=posAt(p,tm),d=tg-dpos[p];dpos[p]=Math.abs(d)<.01?tg:dpos[p]+d*(1-Math.exp(-dt*2.5))}
@@ -453,6 +528,7 @@ function msgText(){
     if(!bothSeated())return'Nasprotnik še ni prispel. Naj odpre isto stran in izbere dvoboj na daljavo. Morda se psihično pripravlja.';
   }
   if(S.phase==='over')return S.win===2?'Izenačeno. Oba lahko trdita, da sta bila boljša.':WIN[S.win];
+  if(S.hide&&S.hide.length&&S.up.length===1&&!simOn())return NAMES[S.turn]+' zaostaja, zato se je polovica kart, ki gotovo niso par, skrila.';
   if(S.ver===0)return'Izberita verzijo. Kdor prvi klikne, odloča.';
   if(!(S.go>0)||sn()<S.go)return'Motorji se ogrevajo. Štart je skoraj tu.';
   if(simOn()){
@@ -472,6 +548,7 @@ function msgText(){
   return pre+who+(myTurn()?(S.up.length===1?' Še ena karta loči genialnost od naključja.':' Izberi dve karti. Po možnosti premišljeno.'):'');
 }
 function render(){
+  startCheck();
   buildGrid();
   const sim=simOn();
   if(sim)rebuild();
@@ -488,23 +565,25 @@ function render(){
     }else{
       const isUp=o<0&&up.includes(i);
       el.classList.toggle('up',isUp);el.classList.toggle('m0',o===0);el.classList.toggle('m1',o===1);
-      el.classList.toggle('good',isUp&&two&&same);el.classList.toggle('bad',isUp&&two&&!same);
+      el.classList.toggle('good',isUp&&two&&same);el.classList.toggle('bad',isUp&&two&&!same);el.classList.toggle('gone',o<0&&!isUp&&!!S.hide&&S.hide.includes(i));
       el.classList.toggle('t0',S.turn===0);el.classList.toggle('t1',S.turn===1);el.classList.remove('h0','h1');
     }
   }
+  document.body.classList.toggle('me0',mode==='online'&&me===0);document.body.classList.toggle('me1',mode==='online'&&me===1);
   document.body.classList.toggle('t0',!sim&&S.phase==='play'&&S.turn===0);document.body.classList.toggle('t1',!sim&&S.phase==='play'&&S.turn===1);
   $('grid').classList.toggle('lock',sim?!(S.phase==='play'&&(me===0||me===1)&&S.go>0&&sn()>=S.go):(S.phase==='play'&&!myTurn()));
   for(let p=0;p<2;p++){
     $('pl'+p).classList.toggle('on',!simOn()&&S.phase==='play'&&S.turn===p);
     $('me'+p).hidden=!(mode==='online'&&me===p);
   }
-  $('ovVer').hidden=!(mode&&S.ver===0&&$('ovStart').hidden&&(mode==='local'||(connected&&bothSeated()===bothSeated())));
+  $('ovSeat').hidden=!(mode==='online'&&connected&&playersLoaded&&me<0&&!seats[0]&&!seats[1]&&$('ovStart').hidden);
+  $('ovVer').hidden=!(mode&&S.ver===0&&$('ovStart').hidden&&$('ovSeat').hidden&&(mode==='local'||(connected&&(me===0||me===1))));
   ensureGo();updHud(sn());
   if(S.last.seq!==seenSeq){
     seenSeq=S.last.seq;
     if(!simOn()&&S.last.k==='match'){popup(S.last.p,S.last.n,S.last.o);hit(S.last.a);hit(S.last.b)}
   }
-  $('ver').textContent='Izdaja v'+BUILD+(S.ver>0?' · igra: '+VERS.find(x=>x.id===S.ver).label.toLowerCase():'');
+  footer();
   $('msg').textContent=msgText();
   $('chip').title=mode==='online'?(connected?'Na daljavo · '+(me===0||me===1?'ti si '+NAMES[me].toLowerCase():bothSeated()?'gledaš':'čakam na drugega'):'Na daljavo · povezujem'):'Na eni napravi';
   if(S.phase==='over'&&!overShown&&(mode==='local'||connected)){
@@ -546,20 +625,46 @@ function onGame(snap){
   if(!validState(d)){const old=S.gid;S=newState();onNewGame(old);commit();ensurePresence();recomputeSeats();render();return}
   adopt(d);
 }
+const saveSeat=()=>{try{sessionStorage.setItem('dirka_seat',String(mySeat))}catch(e){}};
+let mySeat=-1,playersLoaded=false,startChecked=false,hbTimer=0;
+const ALIVE=15000;
 function onPlayers(snap){
   if(mode!=='online')return;
   players=(snap.docs||[]).map(x=>x.data()).filter(x=>x&&typeof x.cid==='string'&&typeof x.gid==='string');
-  recomputeSeats();render();
+  playersLoaded=true;recomputeSeats();startCheck();render();
+}
+function writePresence(){
+  if(mode!=='online'||!db)return;
+  Promise.resolve(db.doc(PLAYERS+'/'+cid).set({cid,gid:S.gid,t:joinT,ts:sn(),seat:mySeat})).catch(()=>{});
 }
 function ensurePresence(){
   if(mode!=='online'||!db||presGid===S.gid)return;
-  presGid=S.gid;
-  Promise.resolve(db.doc(PLAYERS+'/'+cid).set({cid,gid:S.gid,t:joinT})).catch(()=>{});
+  presGid=S.gid;writePresence();
+}
+function aliveDocs(){
+  const tm=sn(),self={cid,gid:S.gid,t:joinT,ts:tm,seat:mySeat};
+  return players.filter(x=>x.cid!==cid&&x.gid===S.gid&&typeof x.ts==='number'&&tm-x.ts<ALIVE).concat([self]);
 }
 function recomputeSeats(){
-  const cur=players.filter(x=>x.gid===S.gid).sort((a,b)=>(a.t-b.t)||(a.cid<b.cid?-1:1));
-  seats=[cur[0]?cur[0].cid:null,cur[1]?cur[1].cid:null];
-  me=seats[0]===cid?0:seats[1]===cid?1:-2;
+  const al=aliveDocs();
+  const calc=()=>{seats=[null,null];for(let k=0;k<2;k++){const c=al.filter(x=>x.seat===k).sort((a,b)=>(a.t-b.t)||(a.cid<b.cid?-1:1));seats[k]=c[0]?c[0].cid:null}};
+  calc();
+  if(mySeat>=0&&seats[mySeat]!==cid){mySeat=-1;al[al.length-1].seat=-1;calc();saveSeat()}
+  if(mySeat<0&&playersLoaded){
+    const free=[0,1].filter(k=>!seats[k]);
+    if(free.length===1){mySeat=free[0];al[al.length-1].seat=mySeat;calc();saveSeat();writePresence()}
+  }
+  me=mySeat>=0&&seats[mySeat]===cid?mySeat:-2;
+}
+function chooseSeat(k){
+  if(mode!=='online'||me>=0)return;
+  mySeat=k;saveSeat();recomputeSeats();writePresence();render();
+}
+function startCheck(){
+  if(startChecked||!playersLoaded||!connected)return;
+  startChecked=true;
+  const others=aliveDocs().filter(x=>x.cid!==cid);
+  if(others.length===0&&(S.ver!==1||S.go>0||S.own.some(v=>v>=0)))newGame();
 }
 function getCid(){
   try{let v=sessionStorage.getItem('dirka_cid');if(!v){v='c'+Math.random().toString(36).slice(2,10);sessionStorage.setItem('dirka_cid',v)}return v}catch(e){}
@@ -573,23 +678,31 @@ function mkDb(){
   const base=DB_URL.replace(/\/+$/,'');
   const url=p=>base+'/'+MAP(p)+'.json';
   const pollers=[];
-  const get=async p=>{const r=await fetch(url(p),{cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()};
-  const poll=(p,conv,cb,err)=>{
-    let last='\u0000',busy=false;
+  const fx=async(u,o,ms)=>{
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||6000);
+    try{return await fetch(u,Object.assign({signal:c.signal},o||{}))}
+    catch(e){throw new Error(e&&e.name==='AbortError'?'predolgo čakanje':'ni povezave')}
+    finally{clearTimeout(tm)}
+  };
+  const get=async p=>{const r=await fx(url(p),{cache:'no-store'});if(!r.ok)throw new Error('http '+r.status);return r.json()};
+  const poll=(p,conv,cb,err,ms)=>{
+    let last='\u0000',busy=false,failing=false;
     const tick=async()=>{
       if(busy||document.hidden&&last!=='\u0000')return;busy=true;
-      try{const j=await get(p),t=JSON.stringify(j);if(t!==last){last=t;cb(conv(j))}}catch(e){if(err)err(e)}
+      try{const j=await get(p),t=JSON.stringify(j);dbOk=Date.now();dbErr='';if(failing){failing=false;setNote('')}if(t!==last){last=t;cb(conv(j))}}catch(e){dbErr=String(e&&e.message||e);if(!failing||true){failing=true;if(err)err(e)}}
       busy=false;
     };
-    tick();const id=setInterval(tick,700);
+    tick();const id=setInterval(tick,ms||700);
     const o={tick,stop:()=>clearInterval(id)};pollers.push(o);return o.stop;
   };
   const kick=()=>pollers.forEach(o=>setTimeout(o.tick,60));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
+  window.addEventListener('online',kick);
   return{
     async syncClock(){
       let best=null;
       for(let i=0;i<4;i++){
-        const a=Date.now(),rs=await fetch(base+'/dirka/clock.json',{method:'PUT',body:'{".sv":"timestamp"}'}),ts=await rs.json(),b=Date.now();
+        const a=Date.now(),rs=await fx(base+'/dirka/clock.json',{method:'PUT',body:'{".sv":"timestamp"}'}),ts=await rs.json(),b=Date.now();
         if(typeof ts!=='number')throw new Error('clock');
         const rtt=b-a,off=ts-(a+b)/2;if(!best||rtt<best.rtt)best={rtt,off};
       }
@@ -598,8 +711,15 @@ function mkDb(){
     doc:p=>({
       set:async d=>{
         const body=(p==='games/main'||p.indexOf('games/main/seat')===0)?{j:JSON.stringify(d)}:d;
-        const r=await fetch(url(p),{method:'PUT',body:JSON.stringify(body)});
-        if(!r.ok)throw new Error('http '+r.status);kick();
+        let lastErr=null;
+        for(let k=0;k<3;k++){
+          try{
+            const r=await fx(url(p),{method:'PUT',body:JSON.stringify(body)});
+            if(!r.ok)throw new Error('http '+r.status);
+            kick();return;
+          }catch(e){lastErr=e;await new Promise(z=>setTimeout(z,500*(k+1)))}
+        }
+        throw lastErr;
       },
       onSnapshot:(cb,err)=>poll(p,j=>{
         let d=null;
@@ -608,7 +728,7 @@ function mkDb(){
       },cb,err)
     }),
     collection:p=>({
-      onSnapshot:(cb,err)=>poll(p,j=>({docs:Object.values(j||{}).filter(x=>x&&typeof x==='object').map(x=>({data:()=>x})),metadata:{fromCache:false}}),cb,err)
+      onSnapshot:(cb,err)=>poll(p,j=>({docs:Object.values(j||{}).filter(x=>x&&typeof x==='object').map(x=>({data:()=>x})),metadata:{fromCache:false}}),cb,err,2000)
     })
   };
 }
@@ -626,7 +746,10 @@ async function startOnline(){
   if(!d){$('onNote').textContent='Mednarodno tekmovanje je začasno odpovedano. Manjka naslov podatkovne baze.';b.disabled=false;return}
   clockOff=0;
   if(d.syncClock){try{clockOff=await d.syncClock()}catch(e){clockOff=0}}
-  db=d;mode='online';cid=getCid();joinT=Date.now();connected=false;
+  db=d;mode='online';cid=getCid();joinT=sn();connected=false;
+  try{const v=sessionStorage.getItem('dirka_seat');mySeat=(v==='0'||v==='1')?+v:-1}catch(e){mySeat=-1}
+  if(clockOff===0&&d.syncClock){const rt=setInterval(()=>{d.syncClock().then(o=>{clockOff=o;clearInterval(rt)}).catch(()=>{})},10000)}
+  clearInterval(hbTimer);hbTimer=setInterval(()=>{recomputeSeats();writePresence();render()},4000);
   $('ovStart').hidden=true;$('onNote').textContent='';
   if(subscribed){render();return}
   subscribed=true;
@@ -650,6 +773,8 @@ VERS.forEach(v=>{
   b.addEventListener('click',()=>pick(v.id));$('verBtns').appendChild(b);
 });
 $('btnOnline').addEventListener('click',startOnline);
+$('seat0').addEventListener('click',()=>chooseSeat(0));
+$('seat1').addEventListener('click',()=>chooseSeat(1));
 $('btnLocal').addEventListener('click',startLocal);
 $('chip').addEventListener('click',()=>{$('btnBack').hidden=mode===null;$('btnOnline').disabled=false;$('onNote').textContent='';$('ovStart').hidden=false});
 $('btnBack').addEventListener('click',()=>{$('ovStart').hidden=true});
